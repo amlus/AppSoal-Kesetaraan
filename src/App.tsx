@@ -111,6 +111,19 @@ export default function App() {
     }
   };
 
+  const handleReset = () => {
+    setSelectedPackage("Paket A");
+    setSelectedClass("1");
+    setSubject("");
+    setTopic("");
+    setStimulus("");
+    setCount(5);
+    setType("Pilihan Ganda");
+    setDifficulty("Sedang");
+    setResult(null);
+    setError(null);
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header */}
@@ -285,18 +298,28 @@ export default function App() {
                 </select>
               </div>
 
-              <button
-                onClick={handleGenerate}
-                disabled={isLoading}
-                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-200 active:scale-[0.98]"
-              >
-                {isLoading ? (
-                  <RefreshCw className="w-5 h-5 animate-spin" />
-                ) : (
-                  <Sparkles className="w-5 h-5" />
-                )}
-                Buat Soal Sekarang
-              </button>
+              <div className="flex gap-3">
+                <button
+                  onClick={handleGenerate}
+                  disabled={isLoading}
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-200 active:scale-[0.98]"
+                >
+                  {isLoading ? (
+                    <RefreshCw className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-5 h-5" />
+                  )}
+                  Buat Soal
+                </button>
+                <button
+                  onClick={handleReset}
+                  disabled={isLoading}
+                  className="px-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                  title="Reset Form"
+                >
+                  <RefreshCw className="w-5 h-5" />
+                </button>
+              </div>
             </div>
           </section>
 
