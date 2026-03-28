@@ -11,6 +11,8 @@ export interface QuestionRequest {
   type: "Pilihan Ganda" | "Esai" | "Campuran";
   difficulty: "Mudah" | "Sedang" | "Sulit";
   stimulus?: string;
+  authorName?: string;
+  institutionName?: string;
 }
 
 export async function generateQuestions(request: QuestionRequest) {
@@ -29,6 +31,8 @@ export async function generateQuestions(request: QuestionRequest) {
     - Jumlah Soal: ${request.count}
     - Tipe Soal: ${request.type}
     - Tingkat Kesulitan: ${request.difficulty}
+    ${request.authorName ? `- Pembuat Soal: ${request.authorName}` : ""}
+    ${request.institutionName ? `- Satuan Pendidikan: ${request.institutionName}` : ""}
     ${request.stimulus ? `- Stimulus Tambahan (Deskripsi Gambar/Skenario): ${request.stimulus}` : ""}
     
     Prinsip Pembuatan Soal:
@@ -42,16 +46,17 @@ export async function generateQuestions(request: QuestionRequest) {
     Format Output:
     Berikan dalam format Markdown yang sangat rapi dan profesional, mencakup:
     1. **Judul Lengkap**: (Jenjang, Kelas, Mata Pelajaran, dan Topik).
-    2. **Stimulus**: Tampilkan kembali stimulus (jika ada) di awal bagian soal.
-    3. **Daftar Soal**: 
+    2. **Identitas**: Tampilkan Nama Pembuat Soal dan Nama Satuan Pendidikan (jika disediakan) di bawah judul.
+    3. **Stimulus**: Tampilkan kembali stimulus (jika ada) di awal bagian soal.
+    4. **Daftar Soal**: 
        - Untuk Pilihan Ganda: Gunakan format nomor (1, 2, 3...). Setiap pilihan (A, B, C, D, E) HARUS diletakkan di baris baru yang diawali dengan huruf pilihan dan titik (misal: A. [opsi]). Pastikan setiap opsi sejajar dan rapi.
        - Untuk Esai: Berikan pertanyaan yang menantang pemikiran kritis.
-    4. **Pemisah Jelas**: Gunakan garis pemisah horizontal (---) sebelum bagian kunci jawaban.
-    5. **Kunci Jawaban & Pembahasan**: 
+    5. **Pemisah Jelas**: Gunakan garis pemisah horizontal (---) sebelum bagian kunci jawaban.
+    6. **Kunci Jawaban & Pembahasan**: 
        - Letakkan di bagian paling akhir sehingga mudah dipisahkan saat dicetak.
        - Untuk Pilihan Ganda: Sertakan huruf jawaban yang benar DAN penjelasan singkat mengapa jawaban tersebut benar.
        - Untuk Esai: Berikan poin-poin jawaban ideal atau kriteria penilaian.
-    6. **Rubrik Penilaian/KKTP**: Sertakan kriteria ketercapaian singkat di akhir dokumen.
+    7. **Rubrik Penilaian/KKTP**: Sertakan kriteria ketercapaian singkat di akhir dokumen.
     
     Bahasa: Indonesia yang baku dan sesuai dengan konteks Pendidikan Kesetaraan.
   `;

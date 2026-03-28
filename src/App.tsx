@@ -46,6 +46,8 @@ export default function App() {
   const [count, setCount] = useState(5);
   const [type, setType] = useState<QuestionRequest["type"]>("Pilihan Ganda");
   const [difficulty, setDifficulty] = useState<QuestionRequest["difficulty"]>("Sedang");
+  const [authorName, setAuthorName] = useState("");
+  const [institutionName, setInstitutionName] = useState("");
   
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
@@ -92,7 +94,9 @@ export default function App() {
         stimulus: stimulus || undefined,
         count,
         type,
-        difficulty
+        difficulty,
+        authorName: authorName || undefined,
+        institutionName: institutionName || undefined
       });
       setResult(questions || "Gagal menghasilkan soal.");
     } catch (err) {
@@ -120,6 +124,8 @@ export default function App() {
     setCount(5);
     setType("Pilihan Ganda");
     setDifficulty("Sedang");
+    setAuthorName("");
+    setInstitutionName("");
     setResult(null);
     setError(null);
   };
@@ -226,6 +232,30 @@ export default function App() {
                     onChange={(e) => setSubject(e.target.value)}
                   />
                 )}
+              </div>
+
+              {/* Author & Institution */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-sm font-semibold text-slate-700 mb-2 block">Nama Pembuat</label>
+                  <input 
+                    type="text"
+                    value={authorName}
+                    onChange={(e) => setAuthorName(e.target.value)}
+                    placeholder="Nama Anda..."
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-semibold text-slate-700 mb-2 block">Satuan Pendidikan</label>
+                  <input 
+                    type="text"
+                    value={institutionName}
+                    onChange={(e) => setInstitutionName(e.target.value)}
+                    placeholder="Nama PKBM/SKB..."
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  />
+                </div>
               </div>
 
               {/* Topic / TP */}
