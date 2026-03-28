@@ -148,16 +148,16 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <main className="flex-1 max-w-7xl mx-auto w-full p-3 sm:p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6">
         {/* Sidebar / Configuration */}
-        <div className="lg:col-span-4 space-y-6">
-          <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <div className="flex items-center gap-2 mb-6">
+        <div className="lg:col-span-4 space-y-4 md:space-y-6">
+          <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+            <div className="flex items-center gap-2 mb-4 sm:mb-6">
               <Settings2 className="w-5 h-5 text-blue-600" />
               <h2 className="text-lg font-display font-semibold">Konfigurasi Soal</h2>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               {/* Package Selector */}
               <div>
                 <label className="text-sm font-semibold text-slate-700 mb-2 block">Jenjang Pendidikan</label>
@@ -259,7 +259,7 @@ export default function App() {
               </div>
 
               {/* Advanced Options Grid */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-semibold text-slate-700 mb-2 block">Jumlah Soal</label>
                   <input 
@@ -394,12 +394,12 @@ export default function App() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full"
               >
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+                <div className="bg-slate-50 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
                   <div className="flex items-center gap-2">
                     <FileText className="w-5 h-5 text-blue-600" />
                     <span className="font-display font-bold text-slate-800">Hasil Generasi Soal</span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 justify-end">
                     <button 
                       onClick={handleCopy}
                       className="p-2 hover:bg-white rounded-lg border border-transparent hover:border-slate-200 transition-all flex items-center gap-2 text-sm font-medium text-slate-600"
@@ -426,7 +426,7 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-                <div className="p-6 md:p-8 overflow-y-auto flex-1 custom-scrollbar">
+                <div className="p-4 sm:p-6 md:p-8 overflow-y-auto flex-1 custom-scrollbar">
                   <div className="markdown-body">
                     <ReactMarkdown>{result}</ReactMarkdown>
                   </div>
